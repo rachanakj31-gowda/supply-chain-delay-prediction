@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Supply Chain Dashboard</title>
+<link rel="stylesheet" href="style.css">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>🚚 Dashboard</h2>
+        <ul>
+            <li>🏠 Home</li>
+            <li>📊 Analytics</li>
+            <li>📦 Shipments</li>
+            <li>⚙ Settings</li>
+        </ul>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <h1>Smart Supply Chain Delay Prediction</h1>
+
+        <!-- TOP GRID -->
+        <div class="grid">
+
+            <!-- FORM -->
+            <div class="card">
+                <h3>Shipment Details</h3>
+
+                <input type="number" id="distance" placeholder="Distance (km)">
+                
+                <select id="weather">
+                    <option value="0">Clear</option>
+                    <option value="1">Rain</option>
+                    <option value="2">Storm</option>
+                </select>
+
+                <select id="traffic">
+                    <option value="0">Low Traffic</option>
+                    <option value="1">Medium</option>
+                    <option value="2">High</option>
+                </select>
+
+                <select id="shipment">
+                    <option value="0">Standard</option>
+                    <option value="1">Express</option>
+                </select>
+
+                <button onclick="predict()">Predict</button>
+            </div>
+
+            <!-- RESULT -->
+            <div class="card center">
+                <h3>Result</h3>
+                <canvas id="donut"></canvas>
+                <p id="resultText">Waiting...</p>
+            </div>
+
+            <!-- LINE CHART -->
+            <div class="card">
+                <h3>Delay Trend</h3>
+                <canvas id="lineChart"></canvas>
+            </div>
+
+        </div>
+
+        <!-- BOTTOM GRID -->
+        <div class="grid">
+
+            <div class="card">
+                <h3>Recent Shipments</h3>
+                <ul>
+                    <li>📦 Bangalore → Delhi (On Time)</li>
+                    <li>📦 Mumbai → Chennai (Delayed)</li>
+                    <li>📦 Pune → Hyderabad (On Time)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Top Delay Factors</h3>
+                <p>Traffic: 80%</p>
+                <p>Weather: 65%</p>
+                <p>Distance: 50%</p>
+            </div>
+
+            <div class="card">
+                <h3>Weekly Growth</h3>
+                <h2>+35%</h2>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
